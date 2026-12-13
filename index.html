@@ -24,6 +24,9 @@
 #player,#still,#light,#home,#event,#surface{position:absolute;inset:0;width:100%;height:100%}
 #player,#still{object-fit:fill;pointer-events:none}
 #player{transform-origin:top left}
+#app[data-scene="epic"]{background:#171517 url(epic.jpg) center/100% 100% no-repeat}
+#app[data-state="lobby"][data-worn="true"]{background-image:url(lobby.jpg)}
+#app[data-scene="reward"]{background:#062955 url(reveal.jpg) center/100% 100% no-repeat}
 #player{opacity:0}
 #light{position:fixed;background:white;pointer-events:none;opacity:0;z-index:10}
 #app[data-state="ipad"] #home{display:block}
@@ -62,7 +65,7 @@
 #retry{position:absolute;top:70%;left:40%;width:20%;height:9%;color:#10204f;border:0;border-radius:1cqw;background:#ffe715;font:bold 1.6cqw Arial;cursor:pointer}
 </style>
 <main id="app" data-state="ipad">
-<img id="still" alt="">
+<img id="still" src="epic.jpg" alt="">
 <video id="player" playsinline webkit-playsinline disablepictureinpicture muted preload="auto"></video>
 <canvas hidden id="hold" width="1828" height="1200"></canvas>
 <img id="balance" src="balance.jpg" hidden alt="">
@@ -80,5 +83,5 @@
 <div id="veil"><button hidden id="retry">BACK TO LOBBY</button></div>
 <iframe id="event" title="Neighbor Chase" allow="autoplay"></iframe>
 <div id="notice" hidden role="status"></div><div id="light"></div>
-</main><script src="event.js?v=neighbor1"></script></html>
+</main><script src="event.js?v=neighbor2"></script></html>
 

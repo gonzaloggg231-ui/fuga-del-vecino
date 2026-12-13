@@ -84,6 +84,7 @@ function scene(next,file,done,repeatAt){
 }
 function home(){
  change('ipad');frame.removeAttribute('src');loading=false
+ $('hold').hidden=true;player.style.opacity=0;still.src='epic.jpg';still.style.visibility='visible'
 }
 function launch(){
  scene('launch','epic',()=>{scene('launch','island',discover);area('Skip loading',0,0,100,100,discover)})
@@ -105,6 +106,9 @@ function nav(){
  area('Locker',27.5,0,6,10,locker)
 }
 function lobby(){
+ if(state==='ipad'||state==='chase'||state==='opening'){
+  still.src=save.worn?'lobby.jpg':'start.jpg';still.style.visibility='visible';player.style.opacity=0
+ }
  scene('lobby',save.worn?'lobby':'start',null,0)
  nav();card(0);news.classList.add('hint');setTimeout(()=>news.classList.remove('hint'),1650)
  area('Play Neighbor Chase',1,86,16.5,9,openEvent)
