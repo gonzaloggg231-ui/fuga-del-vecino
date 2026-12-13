@@ -36,6 +36,7 @@ function notice(text){
  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,1900)
 }
 function change(next){
+ delete app.dataset.pending
  clearTimeout(timer);epoch++;state=app.dataset.state=next;surface.replaceChildren()
  app.dataset.claimed=String(save.claimed);app.dataset.worn=String(save.worn)
  app.dataset.art=String(save.art);$('ownedMenu').hidden=next!=='owned'
@@ -57,13 +58,14 @@ function scene(next,file,done,repeatAt){
   hold.hidden=false
  }
  const id=change(next)
+ app.dataset.pending=''
  app.dataset.scene=file
  const poster=file+'.jpg',src=file+'.mp4'
  let shown=false
- const display=()=>{if(id!==epoch)return;shown=true;player.style.opacity=1;still.style.visibility='hidden';hold.hidden=true}
+ const display=()=>{if(id!==epoch)return;delete app.dataset.pending;shown=true;player.style.opacity=1;still.style.visibility='hidden';hold.hidden=true}
  const fallback=()=>{
   if(id!==epoch)return
-  player.pause();player.style.opacity=0;still.src=poster;still.style.visibility='visible';hold.hidden=true
+  delete app.dataset.pending;player.pause();player.style.opacity=0;still.src=poster;still.style.visibility='visible';hold.hidden=true
   if(done)timer=setTimeout(done,1100)
  }
  const play=()=>player.play().catch(()=>{if(epoch!==id)return;player.muted=true;player.play().catch(fallback)})

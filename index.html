@@ -41,6 +41,8 @@
 #veil:before{content:'';width:3cqw;aspect-ratio:1;border:.4cqw solid #ffffff66;border-right-color:white;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 #news{z-index:2}
+#app[data-pending] :is(#news,#balance,#marker,#ownedMenu){visibility:hidden}
+#app[data-pending]:not([data-state=launch],[data-state=discover],[data-state=enter]) #surface{visibility:hidden}
 #news strong{font-size:1.32cqw}
 #app[data-state="chase"]{overflow:visible}
 #app[data-state="chase"] #event{position:fixed;width:100vw;height:100%;inset:0}
@@ -83,5 +85,5 @@
 <div id="veil"><button hidden id="retry">BACK TO LOBBY</button></div>
 <iframe id="event" title="Neighbor Chase" allow="autoplay"></iframe>
 <div id="notice" hidden role="status"></div><div id="light"></div>
-</main><script src="event.js?v=neighbor2"></script></html>
+</main><script src="event.js?v=neighbor3"></script></html>
 
