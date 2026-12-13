@@ -99,6 +99,10 @@ nav{font-size:3.15vw}.badge{font-size:3.6vw}nav{gap:1vw}.round,.mark{font-size:4
 .prize.waiting h2{font-size:min(9.8vmin,9.8vw);color:white}
 .prize .dialog{gap:2.7vmin}
 .prize:not(.waiting) h2{animation:pop .26s ease-out}
+#rewardFlash{position:absolute;inset:0;z-index:2;background:white;opacity:0;pointer-events:none}
+.prize:not(.waiting) #rewardFlash{animation:rewardFlash .4s ease-out}
+@keyframes rewardFlash{0%,10%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#rewardFlash{background:rgba(255,255,255,.22)}}
 .prize .dialog p{font-size:3.1vmin}
 @media(orientation:portrait){
  .prize #medal{width:32vw;height:32vw}
@@ -134,7 +138,7 @@ nav{font-size:3.15vw}.badge{font-size:3.6vw}nav{gap:1vw}.round,.mark{font-size:4
 <div id="stick"><div id="nub"></div></div><div id="keys"><kbd>W A S D</kbd> MOVE</div>
 <button id="dash"><span id="bolt"><svg><use href="#flash"/></svg></span><span id="dashLabel">DASH</span></button></section>
 <div class="tools"><button class="round" id="stop" hidden aria-label="Pause"><svg><use href="#pause"/></svg></button></div>
-<section id="overlay" class="full" hidden><div class="dialog">
+<section id="overlay" class="full" hidden><div id="rewardFlash" aria-hidden="true"></div><div class="dialog">
 <div id="prizeArea"><div id="prizeCaption">VICTORY</div><div id="medal"><svg><use id="prizeIcon" href="#cup"/></svg></div></div><div id="symbol"><svg><use id="dialogIcon" href="#key"/></svg></div>
 <h2 id="title" aria-live="polite"></h2><div id="progress"><i></i></div><p id="details"></p><button class="action" id="again"></button><button id="back">BACK TO LOBBY</button></div></section>
 <div class="full" id="loading" style="z-index:40;display:grid;place-items:center;background:linear-gradient(130deg,#0939a8,#071745);font:4.6vmin F">LOADING NEIGHBOR CHASE…</div></main><script>(()=>{/**
