@@ -10,6 +10,8 @@ function fitPlayer(){
 new ResizeObserver(fitPlayer).observe(app)
 fitPlayer()
 const key='neighbor-chase.event.v1'
+window.addEventListener('pointerdown',()=>document.documentElement.removeAttribute('data-keys'),true)
+window.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.setAttribute('data-keys','')},true)
 let save={won:false,claimed:false,worn:false,art:false}
 try{Object.assign(save,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 let state='ipad',epoch=0,selection=0,slide=0,rotateAt=0,press=null,noticeTimer,timer,loading=false,swipe,ready,opening
@@ -40,7 +42,7 @@ function change(next){
  clearTimeout(timer);epoch++;state=app.dataset.state=next;surface.replaceChildren()
  app.dataset.claimed=String(save.claimed);app.dataset.worn=String(save.worn)
  app.dataset.art=String(save.art);$('ownedMenu').hidden=next!=='owned'
- $('collected').hidden=$('balance').hidden=$('notice').hidden=$('marker').hidden=true
+ $('collected').hidden=$('notice').hidden=$('marker').hidden=true
  player.pause();player.onended=player.onerror=player.onplaying=player.ontimeupdate=null
  return epoch
 }
@@ -53,19 +55,21 @@ function area(name,x,y,w,h,fn){
 // Keep the outgoing scene until the first decoded frame. Only the latest selection can finish.
 function scene(next,file,done,repeatAt){
  const hold=$('hold')
+ const returning=state==='collected'&&next==='lobby'
  if(player.readyState>=2&&player.style.opacity==='1'&&state!=='ipad'&&state!=='chase'){
   hold.getContext('2d').drawImage(player,0,0,hold.width,hold.height)
   hold.hidden=false
  }
  const id=change(next)
+ if(returning)$('collected').hidden=false
  app.dataset.pending=''
  app.dataset.scene=file
  const poster=file+'.jpg',src=file+'.mp4'
  let shown=false
- const display=()=>{if(id!==epoch)return;delete app.dataset.pending;shown=true;player.style.opacity=1;still.style.visibility='hidden';hold.hidden=true}
+ const display=()=>{if(id!==epoch)return;delete app.dataset.pending;shown=true;player.style.opacity=1;still.style.visibility='hidden';hold.hidden=true;$('collected').hidden=true}
  const fallback=()=>{
   if(id!==epoch)return
-  delete app.dataset.pending;player.pause();player.style.opacity=0;still.src=poster;still.style.visibility='visible';hold.hidden=true
+  delete app.dataset.pending;player.pause();player.style.opacity=0;still.src=poster;still.style.visibility='visible';hold.hidden=true;$('collected').hidden=true
   if(done)timer=setTimeout(done,1100)
  }
  const play=()=>player.play().catch(()=>{if(epoch!==id)return;player.muted=true;player.play().catch(fallback)})
@@ -82,7 +86,6 @@ function scene(next,file,done,repeatAt){
  }
  timer=setTimeout(()=>{if(!shown&&id===epoch)fallback()},5200)
  play()
- if(['start','dance0','enter','wheel0','discover'].includes(file))$('balance').hidden=false
 }
 function home(){
  change('ipad');frame.removeAttribute('src');loading=false
@@ -167,7 +170,7 @@ function claim(equip){
  persist()
  change('collected');$('collected').hidden=false
  $('collected').animate([{opacity:0},{opacity:1}],{duration:150})
- timer=setTimeout(()=>{if(equip)lobby();else owned()},970)
+ timer=setTimeout(lobby,970)
 }
 function owned(){
  if(!save.claimed)return locked()

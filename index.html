@@ -32,16 +32,16 @@
 #app[data-state="ipad"] #home{display:block}
 #home{display:none;background:white url(ipad.jpg) center/100% 100% no-repeat}
 #fortnite{position:absolute;top:36%;left:52.5%;width:7.3%;height:13%;border:none;padding:0;background:transparent;cursor:pointer;border-radius:1.7cqw}
-#fortnite:focus-visible,.zone:focus-visible{outline:.22cqw solid white;box-shadow:0 0 1cqw #00baff}
-.zone{position:absolute;cursor:pointer;background:none;border:0;padding:0;border-radius:.65cqw}
-.zone:active{background:#ffffff28}
+#fortnite,.zone,.zone:active{appearance:none;-webkit-appearance:none;background:transparent;border:0;outline:0;box-shadow:none;padding:0;cursor:pointer}
+.zone{position:absolute;border-radius:.65cqw}
+html[data-keys] :is(#fortnite,.zone):focus-visible{outline:.22cqw solid white;box-shadow:0 0 1cqw #00baff}
 #collected{position:absolute;width:100%;bottom:0;left:0;pointer-events:none;mask-image:linear-gradient(transparent,#000 12%)}
 #app[data-state="opening"] #veil{display:grid}
 #veil{display:none;position:absolute;inset:0;place-items:center;background:#0805269e;backdrop-filter:blur(.62cqw)}
 #veil:before{content:'';width:3cqw;aspect-ratio:1;border:.4cqw solid #ffffff66;border-right-color:white;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 #news{z-index:2}
-#app[data-pending] :is(#news,#balance,#marker,#ownedMenu){visibility:hidden}
+#app[data-pending] :is(#news,#marker,#ownedMenu){visibility:hidden}
 #app[data-pending]:not([data-state=launch],[data-state=discover],[data-state=enter]) #surface{visibility:hidden}
 #news strong{font-size:1.32cqw}
 #app[data-state="chase"]{overflow:visible}
@@ -58,9 +58,6 @@
 #ownedMenu button:first-child{left:5.8%;width:44%}
 #ownedMenu button:last-child{left:53%;width:34%}
 @media (min-aspect-ratio:6/5) and (max-aspect-ratio:8/5){main{width:100vw;height:100%;aspect-ratio:auto}#news{height:19.1%}}
-#balance{position:absolute;left:61.15%;top:1.95%;width:4.6%;height:3.25%;pointer-events:none;mask-image:linear-gradient(to right,transparent,black 15% 88%,transparent)}
-#app[data-scene=discover] #balance{left:41.1%;top:2%;filter:hue-rotate(-95deg) saturate(.5)}
-#app[data-scene=wheel0] #balance{filter:brightness(.45)}
 #app[data-scene=preview] #surface:after{content:"";position:absolute;left:61%;top:18.3%;width:5.3%;height:9.6%;box-shadow:0 0 0 .29cqw yellow;border-radius:.7cqw;pointer-events:none}
 #surface{touch-action:none}
 #news:active{transform:scale(.98)}
@@ -70,7 +67,6 @@
 <img id="still" src="epic.jpg" alt="">
 <video id="player" playsinline webkit-playsinline disablepictureinpicture muted preload="auto"></video>
 <canvas hidden id="hold" width="1828" height="1200"></canvas>
-<img id="balance" src="balance.jpg" hidden alt="">
 <div id="marker" hidden style="background:url(selection.jpg) center/100% 100%"></div>
 <img id="collected" src="collected.jpg" hidden alt="2 items collected">
 <div id="surface"></div>
@@ -85,5 +81,5 @@
 <div id="veil"><button hidden id="retry">BACK TO LOBBY</button></div>
 <iframe id="event" title="Neighbor Chase" allow="autoplay"></iframe>
 <div id="notice" hidden role="status"></div><div id="light"></div>
-</main><script src="event.js?v=neighbor3"></script></html>
+</main><script src="event.js?v=neighbor4"></script></html>
 
